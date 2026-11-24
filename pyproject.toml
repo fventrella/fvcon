@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fvcon"
+version = "1.0.0"
+description = "A library with prediction models based on Conditional Output"
+authors = [
+    { name="Francesco Ventrella", email="fventrella.research@gmail.com" }
+]
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "numpy>=2.1",
+    "pandas>=2.3",
+    "scikit-learn>=1.7",
+    "tqdm>=4.67",
+    "scipy>=1.7",
+    "matplotlib>=3.7"
+]

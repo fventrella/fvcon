@@ -1,0 +1,39 @@
+# Private folders
+_pvt_studies
+_pvt_reports
+_pvt_tests
+_pvt_experiments
+
+# Virtual environments
+.venv/
+venv/
+
+# Python bytecode and caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Packaging output (regenerated when you build for PyPI)
+build/
+dist/
+*.egg-info/
+
+# IDE settings
+.idea/
+
+# Testing and coverage
+.coverage
+htmlcov/
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Secrets and local config
+.env
+*.pypirc
+
+# Windows junk
+Thumbs.db
+desktop.ini

@@ -1,0 +1,10 @@
+variable;value
+Model;STCON5
+Model description;Space Time CON model, wide, sequential, non-hierarchical, linear time context
+Label;10
+Resolution;30
+Apply resolution to ints;False
+Include label in features;True
+Time window;500
+Layers;3
+Output function;mode

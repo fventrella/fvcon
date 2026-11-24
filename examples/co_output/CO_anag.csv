@@ -1,0 +1,7 @@
+original_name;label;output_type;global_output;original_type;min;max;resolution;new_name
+x1;n;;;int;0;9;5;F1
+x2;n;;;int;0;9;5;F2
+x3;n;;;int;0;9;5;F3
+x4;n;;;int;0;9;5;F4
+x5;n;;;int;0;9;5;F5
+label;y;mode;3;int;0;45;;L

@@ -1,6 +1,0 @@
-variable;value
-Model;CO
-Label;label
-Output function;mode
-Resolution;5
-Apply resolution to ints;True

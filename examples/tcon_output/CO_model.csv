@@ -1,9 +1,0 @@
-variable;value
-Model;TCON5
-Model description;Time CON model, wide, sequential, non-hierarchical, linear time context
-Label;random_series
-Resolution;30
-Apply resolution to label;False
-Time window;1000
-Layers;3
-Output function;mode

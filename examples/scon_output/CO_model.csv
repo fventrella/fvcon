@@ -1,8 +1,0 @@
-variable;value
-Model;SCON5
-Model description;Space CON model, wide, sequential, non-hierarchical
-Label;label
-Resolution;10
-Apply resolution to ints;False
-Layers;3
-Output function;mode

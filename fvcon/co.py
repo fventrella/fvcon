@@ -34,7 +34,7 @@ class COfit:
         """
         try:
             self.ui = ui
-            self.df_train = ui.df_train.copy()()
+            self.df_train = ui.df_train.copy()
             self.output_dir = ui.output_dir
             self.label = ui.label
             self.output_function = ui.output_function.lower()
@@ -458,7 +458,7 @@ class COpredict:
         """
         try:
             self.ui = ui
-            self.df_test = ui.df_test.copy()()
+            self.df_test = ui.df_test.copy()
             self.anag_dir = ui.anag_dir
             self.replace_missing_predictions = ui.replace_missing_predictions
             self.save_table = ui.save_table

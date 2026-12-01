@@ -64,7 +64,7 @@ class STCONfit:
         """
         try:
             self.ui = ui
-            self.df_train = ui.df_train.copy()()
+            self.df_train = ui.df_train.copy()
             self.output_dir = ui.output_dir
             self.label = ui.label
             self.resolution = ui.resolution
@@ -1125,7 +1125,7 @@ class STCONpredict:
         """
         try:
             self.ui = ui
-            self.df_test = ui.df_test.copy()()
+            self.df_test = ui.df_test.copy()
             self.anag_dir = ui.anag_dir
             self.replace_missing_predictions = ui.replace_missing_predictions.lower()
             self.save_table = ui.save_table

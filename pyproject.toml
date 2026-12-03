@@ -19,3 +19,4 @@ dependencies = [
     "scipy>=1.7",
     "matplotlib>=3.7"
 ]
+

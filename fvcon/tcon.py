@@ -4,7 +4,7 @@ that predicts a label (numerical or categorical) on the basis of the classes of 
 CO calculates the typical value (mean, median or mode) of the label for each class combination of all its features.
 If the features are not categorical, they are quantized.
 
-A Conditional Output Network is a network based on Conditional Output, where each node performs a label prediction
+A Conditional Output Network (CON) is a network based on Conditional Output, where each node performs a label prediction
 based on at most h inputs.
 
 A Time Conditional Output Network (TCON) is a Conditional Output Network that takes into consideration only the
@@ -19,6 +19,9 @@ TCON3I - Time CON model, narrow, sequential, non-hierarchical, inverted linear t
 TCON3P - Time CON model, wide, parallel, hierarchical, non-redundant, linear time context
 TCON5 - Time CON model, wide, sequential, non-hierarchical, linear time context
 TCON6 - Time CON model, wide, sequential, hierarchical, linear time context
+
+Check the graphs at https://github.com/fventrella/fvcon/tree/main/docs to understand the
+architecture of the various models.
 """
 
 # Author: Francesco Ventrella

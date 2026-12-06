@@ -5,9 +5,8 @@ _pvt_tests
 _pvt_experiments
 
 # Virtual environments
-.venv/
-venv/
-.venv-min/
+.venv*/
+venv*/
 
 # Python bytecode and caches
 __pycache__/

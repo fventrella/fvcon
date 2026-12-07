@@ -3,6 +3,8 @@ Conditional Output (CO) is a simple, non-linear and non-parametric prediction mo
 that predicts a label (numerical or categorical) on the basis of the classes of its features.
 CO calculates the typical value (mean, median or mode) of the label for each class combination of all its features.
 If the features are not categorical, they are quantized.
+
+Complete, runnable examples are at https://github.com/fventrella/fvcon/tree/main/examples.
 """
 
 # Author: Francesco Ventrella

@@ -19,8 +19,9 @@ STCON3 - Space Time CON model, narrow, sequential, non-hierarchical, linear time
 STCON5 - Space Time CON model, wide, sequential, non-hierarchical, linear time context
 STCON6 - Space Time CON model, wide, sequential, hierarchical, linear time context
 
-Check the graphs at https://github.com/fventrella/fvcon/tree/main/docs to understand the
-architecture of the various models.
+Check the graphs at https://github.com/fventrella/fvcon/tree/main/docs to see the architecture of the various models.
+
+Complete, runnable examples are at https://github.com/fventrella/fvcon/tree/main/examples.
 """
 
 # Author: Francesco Ventrella

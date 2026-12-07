@@ -18,8 +18,9 @@ SCON5 - Space CON model, wide, sequential, non-hierarchical
 SCON3P - Space CON model, wide, parallelizable, hierarchical, non-redundant
 SCON4P - Space CON model, wide, parallelizable, hierarchical, redundant
 
-Check the graphs at https://github.com/fventrella/fvcon/tree/main/docs to understand the
-architecture of the various models.
+Check the graphs at https://github.com/fventrella/fvcon/tree/main/docs to see the architecture of the various models.
+
+Complete, runnable examples are at https://github.com/fventrella/fvcon/tree/main/examples.
 """
 
 # Author: Francesco Ventrella

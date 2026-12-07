@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the associated paper."
+type: software
+title: "fvcon"
+authors:
+  - family-names: Ventrella
+    given-names: Francesco
+    orcid: "https://orcid.org/0009-0009-6034-6680"
+repository-code: "https://github.com/fventrella/fvcon"
+preferred-citation:
+  type: generic
+  status: preprint
+  title: "Conditional Output Networks"
+  year: 2026
+  doi: 10.5281/zenodo.24942373
+  publisher:
+    name: Zenodo
+  authors:
+    - family-names: Ventrella
+      given-names: Francesco
+      orcid: "https://orcid.org/0009-0009-6034-6680"

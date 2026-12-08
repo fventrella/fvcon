@@ -5,6 +5,8 @@ CO calculates the typical value (mean, median or mode) of the label for each cla
 If the features are not categorical, they are quantized.
 
 Complete, runnable examples are at https://github.com/fventrella/fvcon/tree/main/examples.
+
+Reference paper at https://doi.org/10.5281/zenodo.24942373.
 """
 
 # Author: Francesco Ventrella

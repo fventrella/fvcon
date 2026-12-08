@@ -25,6 +25,7 @@ dependencies = [
 [project.urls]
 Homepage = "https://github.com/fventrella/fvcon"
 Repository = "https://github.com/fventrella/fvcon"
+Paper = "https://doi.org/10.5281/zenodo.24942373"
 
 [tool.setuptools.packages.find]
 include = ["fvcon*"]

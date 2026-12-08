@@ -25,10 +25,10 @@ This library presents several models of SCONs, TCONs and STCONs.
 
 Check the graphs in the
 [docs folder](https://github.com/fventrella/fvcon/tree/main/docs)
-of the GitHub repository, to understand the architecture of the various models.
+of the GitHub repository, to discover the architecture of the various models.
 
 Paper:
-[Conditional Output Networks](https://arxiv.org/abs/XXXX.XXXXX)
+[Conditional Output Networks](https://doi.org/10.5281/zenodo.24942373)
 
 
 ---
@@ -72,11 +72,15 @@ cd fvcon/examples
 If you use `fvcon` in your research, please cite:
 
 ```bibtex
-@article{ventrella2026fvcon,
-  title   = {TODO: title of the paper},
-  author  = {Ventrella, Francesco},
-  journal = {arXiv preprint arXiv:XXXX.XXXXX},
-  year    = {2026}
+@misc{ventrella_2026_24942373,
+  author       = {Ventrella, Francesco},
+  title        = {Conditional Output Networks},
+  month        = dec,
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {1.0.0},
+  doi          = {10.5281/zenodo.24942373},
+  url          = {https://doi.org/10.5281/zenodo.24942373},
 }
 ```
 
@@ -88,4 +92,4 @@ Released under the MIT License. See the [LICENSE](https://github.com/fventrella/
 
 ## Author
 
-Francesco Ventrella, fventrella.research@gmail.com
+Francesco Ventrella, fventrella.research@gmail.com, https://orcid.org/0009-0009-6034-6680

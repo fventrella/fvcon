@@ -23,6 +23,8 @@ TCON6 - Time CON model, wide, sequential, hierarchical, linear time context
 Check the graphs at https://github.com/fventrella/fvcon/tree/main/docs to see the architecture of the various models.
 
 Complete, runnable examples are at https://github.com/fventrella/fvcon/tree/main/examples.
+
+Reference paper at https://doi.org/10.5281/zenodo.24942373.
 """
 
 # Author: Francesco Ventrella

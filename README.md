@@ -78,7 +78,6 @@ If you use `fvcon` in your research, please cite:
   month        = dec,
   year         = 2026,
   publisher    = {Zenodo},
-  version      = {1.0.0},
   doi          = {10.5281/zenodo.24942373},
   url          = {https://doi.org/10.5281/zenodo.24942373},
 }

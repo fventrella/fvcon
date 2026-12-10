@@ -1,6 +1,6 @@
 # fvcon
 
-A forecasting library with Conditional Output based models.
+A library with prediction models based on Conditional Output.
 
 Conditional Output (CO) is a simple, non-linear and non-parametric prediction model,
 that predicts a label (numerical or categorical) on the basis of the classes of its features.

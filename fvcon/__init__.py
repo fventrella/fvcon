@@ -2,7 +2,7 @@
 fvcon
 =============
 
-A library with prediction models based on Conditional Output
+A library with prediction models based on Conditional Output.
 """
 
 from fvcon.co import COfit

@@ -1,10 +1,19 @@
 """
+Initialize COfit class with ui class, which must contain these attributes:
+self.df_train --> The pandas dataframe for training
+self.output_dir --> The path of the output directory
+self.label --> The name of the field which contains the label
+self.output_function --> The output type: "mean", "median" or "mode"
+self.resolution --> The integer value of resolution (at least 1)
+self.apply_resolution_to_ints --> True if resolution is applied to ints, otherwise False
+self.save_table --> True to save the training table, otherwise False
+self.verbose --> True to keep messages, otherwise False
+
 Here is an example on how to use CO.
 The synthetic dataframe creates a pandas dataframe where:
 - There are 5 features. Each feature is a pseudo random series of integers, from 0 to 9
 - The label is calculated as a non-linear combination of the 5 features
 """
-
 
 import numpy as np
 import pandas as pd

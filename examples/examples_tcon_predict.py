@@ -1,5 +1,17 @@
 """
-Some examples on how to use TCON with a pseudo-random series made with a LCG (Linear Congruential Generator):
+Initialize TCONpredict class with ui class, which must contain these attributes:
+self.df_test --> The pandas dataframe for testing. The temporal data must be in ascending order
+self.anag_dir --> The path of "CO_anag.csv", "CO_output_table.csv", "CO_model.csv"
+self.replace_missing_predictions:
+    "no" - Leave missing predictions empty
+    "global" - Always substitute missing predictions with the train set global value
+    "input1" - Where applicable, substitute missing predictions with input1, otherwise with the train set global value
+self.save_table --> True to save the testing table, otherwise False
+self.verbose --> True to keep messages, otherwise False
+self.metrics_type --> "iterative", "final" or "no"
+self.p_value_calculation --> True to calculate p_value in metrics, otherwise False
+
+Here are some examples on how to use TCON with a pseudo-random series made with a LCG (Linear Congruential Generator):
 - The "lcg" function generates a LCG series.
 - The "binned_lcg" function generates a binned LCG series.
 """

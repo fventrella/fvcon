@@ -1,4 +1,11 @@
 """
+Initialize COpredict class with ui class, which must contain these attributes:
+self.df_test --> The pandas dataframe for testing
+self.anag_dir --> The path of "CO_anag.csv" and "CO_output_table.csv"
+self.replace_missing_predictions --> True to replace missing predictions, False to leave them empty
+self.save_table --> True to save the testing table, otherwise False
+self.verbose --> True to keep messages, otherwise False
+
 Here is an example on how to use CO.
 The synthetic dataframe creates a pandas dataframe where:
 - There are 5 features. Each feature is a pseudo random series of integers, from 0 to 9

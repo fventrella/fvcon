@@ -1,5 +1,26 @@
 """
-An example on how to use STCON with a pseudo-random series made with a LCG (Linear Congruential Generator):
+Initialize STCONfit class with ui class, which must contain these attributes:
+self.df_train --> The pandas dataframe for training. The temporal data must be in ascending order
+self.output_dir --> The path of the output directory
+self.label --> The name of the field which contains the label
+self.resolution --> The integer value of resolution (at least 1)
+self.apply_resolution_to_ints --> True if resolution is applied to ints, otherwise False
+self.include_label_in_features --> True if the label has to be included in the features, otherwise False
+self.time_window --> The time window (at least 2). Requested only for STCON5 and STCON6 models
+self.layers --> The layers number (at least 2)
+self.output_function --> The output function (mean, median or mode)
+self.save_table --> True to save the training table, otherwise False
+self.verbose --> True to keep messages, otherwise False
+self.metrics_type --> "iterative", "final" or "no"
+self.p_value_calculation --> True to calculate p_value in metrics, otherwise False
+self.model --> The chosen model (e.g. "STCON1"):
+    STCON1 - Space Time CON model, narrow, sequential, hierarchical, exponential time context
+    STCON2 - Space Time CON model, narrow, sequential, hierarchical, polynomial time context
+    STCON3 - Space Time CON model, narrow, sequential, non-hierarchical, linear time context
+    STCON5 - Space Time CON model, wide, sequential, non-hierarchical, linear time context
+    STCON6 - Space Time CON model, wide, sequential, hierarchical, linear time context
+
+Here is an example on how to use STCON with a pseudo-random series made with a LCG (Linear Congruential Generator):
 - The "lcg" function generates a LCG series
 - Then the series is divided into its digits
 - The label is a single digit value

@@ -1,4 +1,16 @@
 """
+Initialize SCONpredict class with ui class, which must contain these attributes:
+self.df_test --> The pandas dataframe for testing
+self.anag_dir --> The path of "CO_anag.csv", "CO_output_table.csv", "CO_model.csv"
+self.replace_missing_predictions:
+    "no" - Leave missing predictions empty
+    "global" - Always substitute missing predictions with the train set global value
+    "input1" - Where applicable, substitute missing predictions with input1, otherwise with the train set global value
+self.save_table --> True to save the testing table, otherwise False
+self.verbose --> True to keep messages, otherwise False
+self.metrics_type --> "iterative", "final" or "no"
+self.p_value_calculation --> True to calculate p_value in metrics, otherwise False
+
 Here is an example on how to use SCON.
 The synthetic dataframe creates a pandas dataframe where:
 - There are 100 features. Each feature is a pseudo random series of integers, from 0 to 9

@@ -1,4 +1,22 @@
 """
+Initialize SCONfit class with ui class, which must contain these attributes:
+self.df_train --> The pandas dataframe for training
+self.output_dir --> The path of the output directory
+self.label --> The name of the field which contains the label
+self.resolution --> The integer value of resolution (at least 1)
+self.apply_resolution_to_ints --> True if resolution is applied to ints, otherwise False
+self.layers --> The layers number (at least 2). Requested only for SCON6 and SCON5 models
+self.output_function --> The output function (mean, median or mode)
+self.save_table --> True to save the training table, otherwise False
+self.verbose --> True to keep messages, otherwise False
+self.metrics_type --> "iterative", "final" or "no"
+self.p_value_calculation --> True to calculate p_value in metrics, otherwise False
+self.model --> The chosen model (SCON6, SCON5, SCON3P or SCON4P)
+    SCON6 - Space CON model, wide, sequential, hierarchical
+    SCON5 - Space CON model, wide, sequential, non-hierarchical
+    SCON3P - Space CON model, wide, parallelizable, hierarchical, non-redundant
+    SCON4P - Space CON model, wide, parallelizable, hierarchical, redundant
+
 Here is an example on how to use SCON.
 The synthetic dataframe creates a pandas dataframe where:
 - There are 100 features. Each feature is a pseudo random series of integers, from 0 to 9

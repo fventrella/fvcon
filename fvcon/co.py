@@ -7,9 +7,10 @@ If the features are not categorical, they are quantized.
 Complete, runnable examples are at https://github.com/fventrella/fvcon/tree/main/examples.
 
 Reference paper at https://doi.org/10.5281/zenodo.24942373.
+
+Author: Francesco Ventrella.
 """
 
-# Author: Francesco Ventrella
 
 import numpy as np
 import pandas as pd
@@ -68,7 +69,8 @@ class COfit:
             self.p_value = None
             self.df_metrics = None
         except:
-            raise ValueError("❌ Initialize this class with ui class, which must contain these attributes:\n"
+            raise ValueError(
+              "❌ Initialize this class with ui class, which must contain these attributes:\n"
               "self.df_train --> The pandas dataframe for training\n"
               "self.output_dir --> The path of the output directory\n"
               "self.label --> The name of the field which contains the label\n"

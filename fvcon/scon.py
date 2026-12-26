@@ -13,19 +13,20 @@ considered at the same time step (T0).
 
 There are many ways to construct a SCON.
 Here we have the following models, all with h=2 (at most 2 inputs for each CO):
-SCON6 - Space CON model, wide, sequential, hierarchical
-SCON5 - Space CON model, wide, sequential, non-hierarchical
 SCON3P - Space CON model, wide, parallelizable, hierarchical, non-redundant
 SCON4P - Space CON model, wide, parallelizable, hierarchical, redundant
+SCON5 - Space CON model, wide, sequential, non-hierarchical
+SCON6 - Space CON model, wide, sequential, hierarchical
 
 Check the graphs at https://github.com/fventrella/fvcon/tree/main/docs to see the architecture of the various models.
 
 Complete, runnable examples are at https://github.com/fventrella/fvcon/tree/main/examples.
 
 Reference paper at https://doi.org/10.5281/zenodo.24942373.
+
+Author: Francesco Ventrella.
 """
 
-# Author: Francesco Ventrella
 
 import numpy as np
 import pandas as pd
@@ -58,13 +59,19 @@ class SCONfit:
         self.verbose --> True to keep messages, otherwise False
         self.metrics_type --> "iterative", "final" or "no"
         self.p_value_calculation --> True to calculate p_value in metrics, otherwise False
-        self.model --> The chosen model (SCON6, SCON5, SCON3P or SCON4P)
-            SCON6 - Space CON model, wide, sequential, hierarchical
-            SCON5 - Space CON model, wide, sequential, non-hierarchical
+        self.model --> The chosen model (e.g. "SCON5"):
             SCON3P - Space CON model, wide, parallelizable, hierarchical, non-redundant
             SCON4P - Space CON model, wide, parallelizable, hierarchical, redundant
+            SCON5 - Space CON model, wide, sequential, non-hierarchical
+            SCON6 - Space CON model, wide, sequential, hierarchical
         """
         try:
+            self.models = {
+                "SCON3P": "Space CON model, wide, parallelizable, hierarchical, non-redundant",
+                "SCON4P": "Space CON model, wide, parallelizable, hierarchical, redundant",
+                "SCON5": "Space CON model, wide, sequential, non-hierarchical",
+                "SCON6": "Space CON model, wide, sequential, hierarchical",
+            }
             self.ui = ui
             self.df_train = ui.df_train.copy()
             self.output_dir = ui.output_dir
@@ -104,7 +111,8 @@ class SCONfit:
             self.p_value = None
             self.df_metrics = None
         except:
-            raise ValueError("❌ Initialize this class with ui class, which must contain these attributes:\n"
+            raise ValueError(
+              "❌ Initialize this class with ui class, which must contain these attributes:\n"
               "self.df_train --> The pandas dataframe for training\n"
               "self.output_dir --> The path of the output directory\n"
               "self.label --> The name of the field which contains the label\n"
@@ -116,11 +124,8 @@ class SCONfit:
               "self.verbose --> True to keep messages, otherwise False\n"
               "self.metrics_type --> 'iterative', 'final' or 'no'\n"
               "self.p_value_calculation --> True to calculate p_value in metrics, otherwise False\n"
-              "self.model --> The chosen model (SCON6, SCON5, SCON3P or SCON4P)\n"
-              "    SCON6 - Space CON model, wide, sequential, hierarchical\n"
-              "    SCON5 - Space CON model, wide, sequential, non-hierarchical\n"
-              "    SCON3P - Space CON model, wide, parallelizable, hierarchical, non-redundant\n"
-              "    SCON4P - Space CON model, wide, parallelizable, hierarchical, redundant")
+              "self.model --> The chosen model (e.g. SCON5):\n"
+              + "\n".join(f"{key} - {desc}" for key, desc in self.models.items()))
 
     def run(self):
         """Run the training procedure if the class initialization is complete"""
@@ -165,13 +170,11 @@ class SCONfit:
         if self.output_function not in ["mean", "median", "mode"]:
             raise ValueError("❌ The output function is not \"mean\", \"median\" or \"mode\"")
 
-        # Check if the model is "SCON6", "SCON5", "SCON3P" or "SCON4P"
-        if self.model not in ["SCON6", "SCON5", "SCON3P", "SCON4P"]:
-            raise ValueError("❌ The model must be \"SCON6\", \"SCON5\", \"SCON3P\" or \"SCON4P\"\n"
-              "SCON6 - Space CON model, wide, sequential, hierarchical\n"
-              "SCON5 - Space CON model, wide, sequential, non-hierarchical\n"
-              "SCON3P - Space CON model, wide, parallelizable, hierarchical, non-redundant\n"
-              "SCON4P - Space CON model, wide, parallelizable, hierarchical, redundant")
+        # Check that the model is one of the available ones
+        if self.model not in self.models:
+            raise ValueError(
+                "❌ The model must be one of the following (e.g. \"SCON5\"):\n"
+                + "\n".join(f"{key} - {desc}" for key, desc in self.models.items()))
 
         # Check if save_table is True or False
         if not isinstance(self.save_table, bool):
@@ -193,24 +196,10 @@ class SCONfit:
 
     def create_model_file(self):
         """Create the file CO_model.csv in which there is a short description of the model used"""
-        model_description = None
-        scon6_description = "Space CON model, wide, sequential, hierarchical"
-        scon5_description = "Space CON model, wide, sequential, non-hierarchical"
-        scon3p_description = "Space CON model, wide, parallelizable, hierarchical, non-redundant"
-        scon4p_description = "Space CON model, wide, parallelizable, hierarchical, redundant"
-        if self.model == "SCON6":
-            model_description = scon6_description
-        elif self.model == "SCON5":
-            model_description = scon5_description
-        elif self.model == "SCON3P":
-            model_description = scon3p_description
-        elif self.model == "SCON4P":
-            model_description = scon4p_description
-        # Write the model description in CO_model.csv
         with open(self.model_path, "w") as f:
             f.write(f"variable;value\n")
             f.write(f"Model;{self.model}\n")
-            f.write(f"Model description;{model_description}\n")
+            f.write(f"Model description;{self.models[self.model]}\n")
             f.write(f"Label;{self.label}\n")
             f.write(f"Resolution;{self.resolution}\n")
             f.write(f"Apply resolution to ints;{self.apply_resolution_to_ints}\n")

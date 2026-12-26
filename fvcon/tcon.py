@@ -25,9 +25,10 @@ Check the graphs at https://github.com/fventrella/fvcon/tree/main/docs to see th
 Complete, runnable examples are at https://github.com/fventrella/fvcon/tree/main/examples.
 
 Reference paper at https://doi.org/10.5281/zenodo.24942373.
+
+Author: Francesco Ventrella.
 """
 
-# Author: Francesco Ventrella
 
 import numpy as np
 import pandas as pd
@@ -71,6 +72,15 @@ class TCONfit:
             TCON6 - Time CON model, wide, sequential, hierarchical, linear time context
         """
         try:
+            self.models = {
+            "TCON1": "Time CON model, narrow, sequential, hierarchical, exponential time context",
+            "TCON2": "Time CON model, narrow, sequential, hierarchical, polynomial time context",
+            "TCON3": "Time CON model, narrow, sequential, non-hierarchical, linear time context",
+            "TCON3I": "Time CON model, narrow, sequential, non-hierarchical, inverted linear time context",
+            "TCON3P": "Time CON model, wide, parallel, hierarchical, non-redundant, linear time context",
+            "TCON5": "Time CON model, wide, sequential, non-hierarchical, linear time context",
+            "TCON6": "Time CON model, wide, sequential, hierarchical, linear time context",
+            }
             self.ui = ui
             self.df_train = ui.df_train.copy()
             self.output_dir = ui.output_dir
@@ -111,7 +121,8 @@ class TCONfit:
             self.p_value = None
             self.df_metrics = None
         except:
-            raise ValueError("❌ Initialize this class with ui class, which must contain these attributes:\n"
+            raise ValueError(
+              "❌ Initialize this class with ui class, which must contain these attributes:\n"
               "self.df_train --> The pandas dataframe for training. The temporal data must be in ascending order\n"
               "self.output_dir --> The path of the output directory\n"
               "self.label --> The name of the field which contains the label\n"
@@ -124,14 +135,8 @@ class TCONfit:
               "self.verbose --> True to keep messages, otherwise False\n"
               "self.metrics_type --> 'iterative', 'final' or 'no'\n"
               "self.p_value_calculation --> True to calculate p_value in metrics, otherwise False\n"
-              "self.model --> The chosen model (e.g. \"TCON1\"):\n"
-              "    TCON1 - Time CON model, narrow, sequential, hierarchical, exponential time context\n"
-              "    TCON2 - Time CON model, narrow, sequential, hierarchical, polynomial time context\n"
-              "    TCON3 - Time CON model, narrow, sequential, non-hierarchical, linear time context\n"
-              "    TCON3I - Time CON model, narrow, sequential, non-hierarchical, inverted linear time context\n"
-              "    TCON3P - Time CON model, wide, parallel, hierarchical, non-redundant, linear time context\n"
-              "    TCON5 - Time CON model, wide, sequential, non-hierarchical, linear time context\n"
-              "    TCON6 - Time CON model, wide, sequential, hierarchical, linear time context")
+              "self.model --> The chosen model (e.g. \"TCON5\"):\n"
+              + "\n".join(f"{key} - {desc}" for key, desc in self.models.items()))
 
     def run(self):
         """Run the training procedure if the class initialization is complete"""
@@ -182,16 +187,11 @@ class TCONfit:
         if self.output_function not in ["mean", "median", "mode"]:
             raise ValueError("❌ The global output function is not \"mean\", \"median\" or \"mode\"")
 
-        # Check if the model is "TCON1", "TCON2" or "TCON3"
-        if self.model not in ["TCON1", "TCON2", "TCON3", "TCON3I", "TCON3P", "TCON5", "TCON6"]:
-            raise ValueError("❌ The model must be one of the following (e.g. \"TCON1\"):\n"
-                  "    TCON1 - Time CON model, narrow, sequential, hierarchical, exponential time context\n"
-                  "    TCON2 - Time CON model, narrow, sequential, hierarchical, polynomial time context\n"
-                  "    TCON3 - Time CON model, narrow, sequential, non-hierarchical, linear time context\n"
-                  "    TCON3I - Time CON model, narrow, sequential, non-hierarchical, inverted linear time context\n"
-                  "    TCON3P - Time CON model, wide, parallel, hierarchical, non-redundant, linear time context\n"
-                  "    TCON5 - Time CON model, wide, sequential, non-hierarchical, linear time context\n"
-                  "    TCON6 - Time CON model, wide, sequential, hierarchical, linear time context")
+        # Check that the model is one of the available ones
+        if self.model not in self.models:
+            raise ValueError(
+                "❌ The model must be one of the following (e.g. \"TCON5\"):\n"
+                + "\n".join(f"{key} - {desc}" for key, desc in self.models.items()))
 
         # Check if save_table is True or False
         if not isinstance(self.save_table, bool):
@@ -213,33 +213,10 @@ class TCONfit:
 
     def create_model_file(self):
         """Create the file CO_model.csv in which there is a short description of the model used"""
-        model_description = None
-        tcon1_description = "Time CON model, narrow, sequential, hierarchical, exponential time context"
-        tcon2_description = "Time CON model, narrow, sequential, hierarchical, polynomial time context"
-        tcon3_description = "Time CON model, narrow, sequential, non-hierarchical, linear time context"
-        tcon3i_description = "Time CON model, narrow, sequential, non-hierarchical, inverted linear time context"
-        tcon3p_description = "Time CON model, wide, parallel, hierarchical, non-redundant, linear time context"
-        tcon5_description = "Time CON model, wide, sequential, non-hierarchical, linear time context"
-        tcon6_description = "Time CON model, wide, sequential, hierarchical, linear time context"
-        if self.model == "TCON1":
-            model_description = tcon1_description
-        elif self.model == "TCON2":
-            model_description = tcon2_description
-        elif self.model == "TCON3":
-            model_description = tcon3_description
-        elif self.model == "TCON3I":
-            model_description = tcon3i_description
-        elif self.model == "TCON3P":
-            model_description = tcon3p_description
-        elif self.model == "TCON5":
-            model_description = tcon5_description
-        elif self.model == "TCON6":
-            model_description = tcon6_description
-        # Write the model description in CO_model.csv
         with open(self.model_path, "w") as f:
             f.write(f"variable;value\n")
             f.write(f"Model;{self.model}\n")
-            f.write(f"Model description;{model_description}\n")
+            f.write(f"Model description;{self.models[self.model]}\n")
             f.write(f"Label;{self.label}\n")
             f.write(f"Resolution;{self.resolution}\n")
             f.write(f"Apply resolution to label;{self.apply_resolution_to_label}\n")

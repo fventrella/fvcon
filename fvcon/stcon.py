@@ -24,9 +24,10 @@ Check the graphs at https://github.com/fventrella/fvcon/tree/main/docs to see th
 Complete, runnable examples are at https://github.com/fventrella/fvcon/tree/main/examples.
 
 Reference paper at https://doi.org/10.5281/zenodo.24942373.
+
+Author: Francesco Ventrella.
 """
 
-# Author: Francesco Ventrella
 
 import numpy as np
 import pandas as pd
@@ -69,6 +70,13 @@ class STCONfit:
             STCON6 - Space Time CON model, wide, sequential, hierarchical, linear time context
         """
         try:
+            self.models = {
+            "STCON1": "Space Time CON model, narrow, sequential, hierarchical, exponential time context",
+            "STCON2": "Space Time CON model, narrow, sequential, hierarchical, polynomial time context",
+            "STCON3": "Space Time CON model, narrow, sequential, non-hierarchical, linear time context",
+            "STCON5": "Space Time CON model, wide, sequential, non-hierarchical, linear time context",
+            "STCON6": "Space Time CON model, wide, sequential, hierarchical, linear time context",
+            }
             self.ui = ui
             self.df_train = ui.df_train.copy()
             self.output_dir = ui.output_dir
@@ -110,7 +118,8 @@ class STCONfit:
             self.p_value = None
             self.df_metrics = None
         except:
-            raise ValueError("❌ Initialize this class with ui class, which must contain these attributes:\n"
+            raise ValueError(
+              "❌ Initialize this class with ui class, which must contain these attributes:\n"
               "self.df_train --> The pandas dataframe for training. The temporal data must be in ascending order\n"
               "self.output_dir --> The path of the output directory\n"
               "self.label --> The name of the field which contains the label\n"
@@ -124,12 +133,8 @@ class STCONfit:
               "self.verbose --> True to keep messages, otherwise False\n"
               "self.metrics_type --> 'iterative', 'final' or 'no'\n"
               "self.p_value_calculation --> True to calculate p_value in metrics, otherwise False\n"
-              "self.model --> The chosen model (e.g. \"STCON1\"):\n"
-              "    STCON1 - Space Time CON model, narrow, sequential, hierarchical, exponential time context\n"
-              "    STCON2 - Space Time CON model, narrow, sequential, hierarchical, polynomial time context\n"
-              "    STCON3 - Space Time CON model, narrow, sequential, non-hierarchical, linear time context\n"
-              "    STCON5 - Space Time CON model, wide, sequential, non-hierarchical, linear time context\n"
-              "    STCON6 - Space Time CON model, wide, sequential, hierarchical, linear time context")
+              "self.model --> The chosen model (e.g. \"STCON5\"):\n"
+              + "\n".join(f"{key} - {desc}" for key, desc in self.models.items()))
 
     def run(self):
         """Run the training procedure if the class initialization is complete"""
@@ -183,14 +188,11 @@ class STCONfit:
         if self.output_function not in ["mean", "median", "mode"]:
             raise ValueError("❌ The output function is not \"mean\", \"median\" or \"mode\"")
 
-        # Check if the model is "STCON1", "STCON2" or "STCON3"
-        if self.model not in ["STCON1", "STCON2", "STCON3", "STCON5", "STCON6"]:
-            raise ValueError("❌ The model must be one of the following (e.g. \"STCON1\"):\n"
-              "STCON1 - Space Time CON model, narrow, sequential, hierarchical, exponential time context\n"
-              "STCON2 - Space Time CON model, narrow, sequential, hierarchical, polynomial time context\n"
-              "STCON3 - Space Time CON model, narrow, sequential, non-hierarchical, linear time context\n"
-              "STCON5 - Space Time CON model, wide, sequential, non-hierarchical, linear time context\n"
-              "STCON6 - Space Time CON model, wide, sequential, hierarchical, linear time context")
+        # Check that the model is one of the available ones
+        if self.model not in self.models:
+            raise ValueError(
+                "❌ The model must be one of the following (e.g. \"STCON5\"):\n"
+                + "\n".join(f"{key} - {desc}" for key, desc in self.models.items()))
 
         # Check if save_table is True or False
         if not isinstance(self.save_table, bool):
@@ -212,27 +214,10 @@ class STCONfit:
 
     def create_model_file(self):
         """Create the file CO_model.csv in which there is a short description of the model used"""
-        model_description = None
-        stcon1_description = "Space Time CON model, narrow, sequential, hierarchical, exponential time context"
-        stcon2_description = "Space Time CON model, narrow, sequential, hierarchical, polynomial time context"
-        stcon3_description = "Space Time CON model, narrow, sequential, non-hierarchical, linear time context"
-        stcon5_description = "Space Time CON model, wide, sequential, non-hierarchical, linear time context"
-        stcon6_description = "Space Time CON model, wide, sequential, hierarchical, linear time context"
-        if self.model == "STCON1":
-            model_description = stcon1_description
-        elif self.model == "STCON2":
-            model_description = stcon2_description
-        elif self.model == "STCON3":
-            model_description = stcon3_description
-        elif self.model == "STCON5":
-            model_description = stcon5_description
-        elif self.model == "STCON6":
-            model_description = stcon6_description
-        # Write the model description in CO_model.csv
         with open(self.model_path, "w") as f:
             f.write(f"variable;value\n")
             f.write(f"Model;{self.model}\n")
-            f.write(f"Model description;{model_description}\n")
+            f.write(f"Model description;{self.models[self.model]}\n")
             f.write(f"Label;{self.label}\n")
             f.write(f"Resolution;{self.resolution}\n")
             f.write(f"Apply resolution to ints;{self.apply_resolution_to_ints}\n")
